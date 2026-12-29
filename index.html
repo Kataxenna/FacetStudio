@@ -17,6 +17,18 @@
 #credits [lang]{display:none}
 html[lang=en] #credits [lang=en],html[lang=zh-Hans] #credits [lang=zh-Hans],html[lang=zh-Hant] #credits [lang=zh-Hant]{display:inline}
 @media(max-width:560px){#credits h2::before,#credits h2::after{display:none}}
+
+#new24{border-top:1px solid var(--line)}
+#new24>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+#new24 article{border:1px solid var(--line);background:linear-gradient(145deg,#210e13,#100d0f);border-radius:6px;padding:23px}
+#new24 h3{font-size:22px;color:var(--accent);margin:0 0 10px}
+#new24 p,#install>p{color:var(--muted);line-height:1.6}
+#new24 article p{margin:0}
+#new24>p,#install>p{text-align:center;font-size:14px;margin:24px auto 0}
+.hero .actions{max-width:500px;gap:10px}
+.hero .btn{font-size:15px;padding:14px 18px}
+.hero .actions a:last-child{flex-basis:100%;max-width:fit-content}
+@media(max-width:700px){.hero .actions a:last-child{max-width:none}.hero .actions{max-width:none}}
 </style>
 <body>
 <header><div class="wrap bar">
@@ -31,16 +43,17 @@ html[lang=en] #credits [lang=en],html[lang=zh-Hans] #credits [lang=zh-Hans],html
 <div class="kicker"><i></i><span data-t="4"></span></div>
 <h1>Facet Studio</h1><div class="sub" data-t="5"></div>
 <p data-t="44"></p>
-<div class="actions"><a class="btn" id="download" href="https://github.com/Kataxenna/FacetStudio/releases/latest"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg><span data-t="7"></span></a>
+<div class="actions"><a class="btn" id="download" href="https://github.com/Kataxenna/FacetStudio/releases/download/v0.2.24/FacetStudio-Setup-v0.2.24.exe"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg><span data-t="7">Windows installer</span></a><a class="btn steam" id="portable" href="https://github.com/Kataxenna/FacetStudio/releases/download/v0.2.24/FacetStudio-v0.2.24.zip"><svg viewBox="0 0 24 24"><path d="M3 3h18v5H3zM5 8v13h14V8m-10 5h6"/></svg><span data-t="101">Portable ZIP</span></a>
 <a class="btn steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3865330936"><svg viewBox="0 0 24 24"><circle cx="16" cy="8" r="6"/><circle cx="16" cy="8" r="3"/><circle cx="7" cy="17" r="4"/><path d="M1 13l7 3M9 13l2-6M11 17l6-3"/></svg>Steam Workshop</a></div>
-<div class="meta"><span class="version">v0.2.22</span> Preview <b>◆</b> Windows x64 <b>◆</b> .NET Framework 4.8</div>
+<div class="meta"><span class="version">v0.2.24</span> Preview <b>◆</b> Windows x64 <b>◆</b> .NET Framework 4.8</div>
 </div></section>
+<section class="wrap block" id="new24"><h2 data-t="104">New in v0.2.24</h2><div><article><h3 data-t="105">Studio Home</h3><p data-t="106">Launch the game through Steam and see estimated playtime while both apps are running. Choose a startup page or revisit the setup wizard in Settings.</p></article><article><h3 data-t="107">Mod profiles</h3><p data-t="108">Save a set of managed mods and switch or restore it with the game closed. Studio asks first and backs up available local saves. Share a .facetlist with friends to compare versions. Importing the list leaves files untouched.</p></article><article><h3 data-t="109">Trainer presets</h3><p data-t="110">Save controls and a toggle key together. Pick Home, F4, F5, F6, F9 or F10. Load a preset, review it in Trainer and select Apply changes. Switching mod profiles keeps your trainer settings.</p></article><article><h3 data-t="111">Favorites and search</h3><p data-t="112">Click the gem beside a mod to favorite it. Search, sort or filter by favorites in All packs and Installed.</p></article><article><h3 data-t="113">Compatibility alerts</h3><p data-t="114">Check Alerts for bundled and downloaded Workshop updates, declared dependencies, game build warnings and file issues before launching.</p></article><article><h3 data-t="115">System tray</h3><p data-t="116">Enable Minimize to tray in Settings and click the minimize button. Click the tray gem or launch Studio again to restore the same window.</p></article></div><p data-t="117">Community and Windows Setup now include credits and a link to support the game developers.</p></section>
 <section class="wrap block" id="features"><h2 data-t="8"></h2><div id="gallery"></div></section>
 <section class="wrap block" id="workshop"><h2 data-t="45"></h2><button id="workshopShot" aria-haspopup="dialog"><img src="steam-workshop.png" width="2300" height="1196" loading="lazy" alt="Facet Studio — Steam Workshop"><span data-t="54"></span></button><ol><li><div><h3 data-t="46"></h3><p data-t="47"></p></div></li><li><div><h3 data-t="48"></h3><p data-t="49"></p></div></li><li><div><h3 data-t="50"></h3><p data-t="51"></p></div></li></ol><p data-t="52"></p><a href="https://steamcommunity.com/app/3797790/workshop/" data-t="53"></a></section>
 <section id="mods" class="block"><div class="wrap"><h2 data-t="1"></h2><p data-t="9"></p><div id="packs"></div>
 </div></section>
-<section id="install" class="wrap block"><h2 data-t="2"></h2><ol><li data-t="11"></li><li data-t="12"></li><li data-t="13"></li><li data-t="14"></li></ol></section>
-<section class="wrap split"><div id="updates"><h3 data-t="3"></h3><strong class="version">v0.2.22</strong><p id="note" data-t="15"></p><a href="https://github.com/Kataxenna/FacetStudio/releases" data-t="16"></a></div>
+<section id="install" class="wrap block"><h2 data-t="2"></h2><ol><li data-t="11"></li><li data-t="12"></li><li data-t="13"></li><li data-t="14"></li></ol><p data-t="118">Windows may show an unknown publisher warning because these builds are unsigned.</p></section>
+<section class="wrap split"><div id="updates"><h3 data-t="3"></h3><strong class="version">v0.2.24</strong><p id="note" data-t="15"></p><a href="https://github.com/Kataxenna/FacetStudio/releases" data-t="16"></a></div>
 <div id="faq"><h3>FAQ</h3><details><summary data-t="17"></summary><p data-t="18"></p></details><details><summary data-t="19"></summary><p data-t="20"></p></details><details><summary data-t="21"></summary><p data-t="22"></p></details><a href="https://github.com/Kataxenna/FacetStudio/issues" data-t="23"></a><section class="feedback"><h4 data-t="40"></h4><p data-t="41"></p><a id="feedback" href="https://github.com/Kataxenna/FacetStudio/issues/new?title=Feedback%3A%20" data-t="42"></a></section></div></section>
 <section id="credits" class="block" aria-labelledby="credits-title">
 <div class="wrap">
@@ -57,6 +70,6 @@ html[lang=en] #credits [lang=en],html[lang=zh-Hans] #credits [lang=zh-Hans],html
 <footer><div class="wrap"><span>Facet Studio · Kataxenna</span><span data-t="24"></span><a href="https://github.com/Kataxenna/FacetStudio">GitHub ↗</a></div></footer>
 <dialog id="zoom"><button aria-label="Close">×</button><img alt=""><p></p></dialog>
 <noscript>Facet Studio for Windows. <a href="https://github.com/Kataxenna/FacetStudio/releases/latest">Download from GitHub</a>. Enable JavaScript for the interactive guide.</noscript>
-<script src="site.js?ruby=4"></script>
+<script src="site.js?ruby=24"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a3ce9e291f547b9872333d4c9d55c8e"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>

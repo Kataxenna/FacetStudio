@@ -63,16 +63,19 @@ function handbook(){
 }
 const prefs=(k,v)=>{try{if(v)localStorage.setItem(k,v);return localStorage.getItem(k)}catch{}};
 let lang=prefs('language')||(/^zh/i.test(navigator.language)?/TW|HK|Hant|MO/i.test(navigator.language)?'tw':'zh':'en');
+const changes24=[["Windows installer","Windows 安装程序","Windows 安裝程式"],["Portable ZIP","便携版 ZIP","可攜版 ZIP"],["Close the game. Run the Windows installer, or extract the entire portable ZIP and keep Packs beside FacetStudio.exe.","关闭游戏，运行安装程序或完整解压便携版 ZIP。请将 Packs 文件夹与 FacetStudio.exe 放在同一目录。","關閉遊戲，執行安裝程式或完整解壓縮可攜版 ZIP。請將 Packs 資料夾與 FacetStudio.exe 放在同一目錄。"],["Studio Home adds profiles, trainer presets and alerts. Windows users can choose guided setup or a portable ZIP. Existing mod packs are unchanged.","新增主页、模组配置、修改器预设与提醒。可选择安装版或便携版。现有模组无需重新安装。","新增首頁、模組設定檔、修改器預設與提醒。可選擇安裝版或可攜版。現有模組無需重新安裝。"],["New in v0.2.24","v0.2.24 新功能","v0.2.24 新功能"],["Studio Home","工作室主页","工作室首頁"],["Launch the game through Steam and see estimated playtime while both apps are running. Choose a startup page or revisit the setup wizard in Settings.","通过 Steam 启动游戏，查看两款应用同时运行时的预计游戏时长。在设置中选择启动页或重新运行向导。","透過 Steam 啟動遊戲，查看兩款應用程式同時執行時的預估遊戲時數。在設定中選擇啟動頁或重新執行精靈。"],["Mod profiles","模组配置","模組設定檔"],["Save a set of managed mods and switch or restore it with the game closed. Studio asks first and backs up available local saves. Share a .facetlist with friends to compare versions. Importing the list leaves files untouched.","保存托管模组组合，关闭游戏后切换或还原。确认后会备份可用的本地存档。分享 .facetlist 即可与好友核对版本，导入清单不会安装模组。","儲存受管理的模組組合，關閉遊戲後切換或還原。確認後會備份可用的本機存檔。分享 .facetlist 即可與好友核對版本，匯入清單不會安裝模組。"],["Trainer presets","修改器预设","修改器預設"],["Save controls and a toggle key together. Pick Home, F4, F5, F6, F9 or F10. Load a preset, review it in Trainer and select Apply changes. Switching mod profiles keeps your trainer settings.","保存修改器设置与快捷键，可选 Home、F4、F5、F6、F9 或 F10。加载后检查并应用更改。切换模组配置不影响修改器。","儲存修改器設定與快捷鍵，可選 Home、F4、F5、F6、F9 或 F10。載入後檢查並套用變更。切換模組設定檔不影響修改器。"],["Favorites and search","收藏与搜索","收藏與搜尋"],["Click the gem beside a mod to favorite it. Search, sort or filter by favorites in All packs and Installed.","点击模组旁的宝石即可收藏。在全部模组和已安装列表中搜索、排序或筛选收藏。","點擊模組旁的寶石即可收藏。在全部模組和已安裝清單中搜尋、排序或篩選收藏。"],["Compatibility alerts","兼容性提醒","相容性提醒"],["Check Alerts for bundled and downloaded Workshop updates, declared dependencies, game build warnings and file issues before launching.","启动前查看内置模组和已下载的创意工坊更新、已声明的依赖项、游戏版本警告与文件问题。","啟動前查看內建模組和已下載的工作坊更新、已宣告的相依項目、遊戲版本警告與檔案問題。"],["System tray","系统托盘","系統匣"],["Enable Minimize to tray in Settings and click the minimize button. Click the tray gem or launch Studio again to restore the same window.","在设置中开启最小化到托盘，点击最小化按钮。点击托盘宝石或再次启动即可恢复原窗口。","在設定中開啟最小化至系統匣，點擊最小化按鈕。點擊系統匣寶石或再次啟動即可還原原視窗。"],["Community and Windows Setup now include credits and a link to support the game developers.","社区与安装向导均已加入致谢与支持游戏开发者的链接。","社群與安裝精靈均已加入致謝與支持遊戲開發者的連結。"],["Windows may show an unknown publisher warning because these builds are unsigned.","这些版本未进行 Windows 代码签名，可能会显示未知发布者警告。","這些版本未進行 Windows 程式碼簽署，可能會顯示未知發行者警告。"]];
+const ids24=[7,101,11,15,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118];
 let release;
 function render(){
  const t={en,zh,tw}[lang]||en;
+ changes24.forEach((row,i)=>t[ids24[i]]=row[{en:0,zh:1,tw:2}[lang]??0]);
  $('feedback').href='https://github.com/Kataxenna/FacetStudio/issues/new?title=Feedback%3A%20&body='+encodeURIComponent(t[43]+'\n\n');
  $('language').value=lang;$('langname').textContent={en:'EN',zh:'简',tw:'繁'}[lang];
  document.documentElement.lang={en:'en',zh:'zh-Hans',tw:'zh-Hant'}[lang];
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t[el.dataset.t]);
  $('gallery').innerHTML=['preview','trainer-amethyst','auction-emerald'].map((s,i)=>'<article><button><img src="'+s+'.png" alt="'+t[25+i*2]+'"><h3>'+t[25+i*2]+'</h3></button><p>'+t[26+i*2]+'</p></article>').join('');
  handbook();
- if(release&&(lang==='en'||release.tag_name!=='v0.2.22'))$('note').textContent=release.body?.slice(0,850)||release.name;
+ if(release&&release.tag_name!=='v0.2.24')$('note').textContent=release.body?.slice(0,850)||release.name;
 }
 $('workshopShot').onclick=$('gallery').onclick=e=>{const b=e.target.closest('button');if(!b)return;const z=$('zoom');z.querySelector('img').src=b.querySelector('img').src;z.querySelector('img').alt=b.innerText;z.querySelector('p').textContent=b.innerText;z.showModal()};
 $('zoom').onclick=e=>{if(e.target.tagName!=='IMG')$('zoom').close()};
@@ -84,8 +87,13 @@ $('nav').onclick=()=>{if($('nav').classList.contains('open'))$('menu').click()};
 render();
 fetch('https://api.github.com/repos/Kataxenna/FacetStudio/releases/latest').then(r=>r.ok?r.json():null).then(r=>{
  if(!r||!/^v\d+\.\d+\.\d+$/.test(r.tag_name))return;
- const file='FacetStudio-'+r.tag_name+'.zip',url='https://github.com/Kataxenna/FacetStudio/releases/download/'+r.tag_name+'/'+file;
- if(r.assets.some(a=>a.name===file&&a.browser_download_url===url)&&r.assets.some(a=>a.name==='Release.facet'))$('download').href=url;
- release=r;document.querySelectorAll('.version').forEach(el=>el.textContent=r.tag_name);
- if(lang==='en'||r.tag_name!=='v0.2.22')$('note').textContent=r.body?.slice(0,850)||r.name;
+
+ const tag=r.tag_name;
+ const dir='https://github.com/Kataxenna/FacetStudio/releases/download/'+tag+'/';
+ const setup='FacetStudio-Setup-'+tag+'.exe',zip='FacetStudio-'+tag+'.zip';
+ if(tag.localeCompare('v0.2.24','en',{numeric:true})<0||![setup,zip,'Release.facet'].every(name=>r.assets.some(a=>a.name===name&&a.browser_download_url===dir+name)))return;
+ $('download').href=dir+setup;
+ $('portable').href=dir+zip;
+ release=r;document.querySelectorAll('.version').forEach(el=>el.textContent=tag);
+ if(tag!=='v0.2.24')$('note').textContent=r.body?.slice(0,850)||r.name;
 }).catch(()=>{});
