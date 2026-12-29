@@ -41,9 +41,9 @@ function handbook(){
  for(const i of term?indexes:[pageIndex]){
  const items=chapters[i][1].filter((row,j)=>!term||[name(i),...row,...books.en[i][1][j],books.en[i][0],i===7?tiers.join(' '):''].join(' ').toLowerCase().includes(term));
  if(!items.length)continue;
- const img=({0:'trainer-amethyst',7:'challenge',10:'Metal-tint-preview',11:'auction-emerald'})[i];
+ const img=({0:'Trainer.jpg',7:'Challenge.jpg',10:'Metal-tint-preview.png'})[i];
  html+='<div class="chapter"><small>'+ (i<8?trainer:mods)+' &nbsp; / &nbsp; '+(i===8?independent:loader)+'</small><h3>'+name(i)+'</h3>';
- if(!term&&img)html+='<button class="shot"><img src="'+img+'.png" alt="'+name(i)+'"> ↗</button>';
+ if(!term&&img)html+='<button class="shot"><img src="'+img+'" alt="'+(i===10?'':'Atelier · v3.0 Preview · ')+name(i)+'"> ↗</button>';
  html+=items.map(([k,v])=>'<section><h4>'+k+'</h4><p>'+v+'</p></section>').join('');
  if(i===7)html+='<div class="tiers">'+tiers.map((t,j)=>'<button data-tie="'+j+'" aria-pressed="'+(j===tier)+'">'+t+'</button>').join('')+'</div><div class="rates">'+labels.map((l,j)=>'<span>'+l+' <b>'+rates[tier][j]+'%</b></span>').join('')+'</div>';
  html+='</div>';
@@ -63,7 +63,7 @@ function handbook(){
 }
 const prefs=(k,v)=>{try{if(v)localStorage.setItem(k,v);return localStorage.getItem(k)}catch{}};
 let lang=prefs('language')||(/^zh/i.test(navigator.language)?/TW|HK|Hant|MO/i.test(navigator.language)?'tw':'zh':'en');
-const changes24=[["Windows installer","Windows 安装程序","Windows 安裝程式"],["Portable ZIP","便携版 ZIP","可攜版 ZIP"],["Close the game. Run the Windows installer, or extract the entire portable ZIP and keep Packs beside FacetStudio.exe.","关闭游戏，运行安装程序或完整解压便携版 ZIP。请将 Packs 文件夹与 FacetStudio.exe 放在同一目录。","關閉遊戲，執行安裝程式或完整解壓縮可攜版 ZIP。請將 Packs 資料夾與 FacetStudio.exe 放在同一目錄。"],["Studio Home adds profiles, trainer presets and alerts. Windows users can choose guided setup or a portable ZIP. Existing mod packs are unchanged.","新增主页、模组配置、修改器预设与提醒。可选择安装版或便携版。现有模组无需重新安装。","新增首頁、模組設定檔、修改器預設與提醒。可選擇安裝版或可攜版。現有模組無需重新安裝。"],["New in v0.2.24","v0.2.24 新功能","v0.2.24 新功能"],["Studio Home","工作室主页","工作室首頁"],["Launch the game through Steam and see estimated playtime while both apps are running. Choose a startup page or revisit the setup wizard in Settings.","通过 Steam 启动游戏，查看两款应用同时运行时的预计游戏时长。在设置中选择启动页或重新运行向导。","透過 Steam 啟動遊戲，查看兩款應用程式同時執行時的預估遊戲時數。在設定中選擇啟動頁或重新執行精靈。"],["Mod profiles","模组配置","模組設定檔"],["Save a set of managed mods and switch or restore it with the game closed. Studio asks first and backs up available local saves. Share a .facetlist with friends to compare versions. Importing the list leaves files untouched.","保存托管模组组合，关闭游戏后切换或还原。确认后会备份可用的本地存档。分享 .facetlist 即可与好友核对版本，导入清单不会安装模组。","儲存受管理的模組組合，關閉遊戲後切換或還原。確認後會備份可用的本機存檔。分享 .facetlist 即可與好友核對版本，匯入清單不會安裝模組。"],["Trainer presets","修改器预设","修改器預設"],["Save controls and a toggle key together. Pick Home, F4, F5, F6, F9 or F10. Load a preset, review it in Trainer and select Apply changes. Switching mod profiles keeps your trainer settings.","保存修改器设置与快捷键，可选 Home、F4、F5、F6、F9 或 F10。加载后检查并应用更改。切换模组配置不影响修改器。","儲存修改器設定與快捷鍵，可選 Home、F4、F5、F6、F9 或 F10。載入後檢查並套用變更。切換模組設定檔不影響修改器。"],["Favorites and search","收藏与搜索","收藏與搜尋"],["Click the gem beside a mod to favorite it. Search, sort or filter by favorites in All packs and Installed.","点击模组旁的宝石即可收藏。在全部模组和已安装列表中搜索、排序或筛选收藏。","點擊模組旁的寶石即可收藏。在全部模組和已安裝清單中搜尋、排序或篩選收藏。"],["Compatibility alerts","兼容性提醒","相容性提醒"],["Check Alerts for bundled and downloaded Workshop updates, declared dependencies, game build warnings and file issues before launching.","启动前查看内置模组和已下载的创意工坊更新、已声明的依赖项、游戏版本警告与文件问题。","啟動前查看內建模組和已下載的工作坊更新、已宣告的相依項目、遊戲版本警告與檔案問題。"],["System tray","系统托盘","系統匣"],["Enable Minimize to tray in Settings and click the minimize button. Click the tray gem or launch Studio again to restore the same window.","在设置中开启最小化到托盘，点击最小化按钮。点击托盘宝石或再次启动即可恢复原窗口。","在設定中開啟最小化至系統匣，點擊最小化按鈕。點擊系統匣寶石或再次啟動即可還原原視窗。"],["Community and Windows Setup now include credits and a link to support the game developers.","社区与安装向导均已加入致谢与支持游戏开发者的链接。","社群與安裝精靈均已加入致謝與支持遊戲開發者的連結。"],["Windows may show an unknown publisher warning because these builds are unsigned.","这些版本未进行 Windows 代码签名，可能会显示未知发布者警告。","這些版本未進行 Windows 程式碼簽署，可能會顯示未知發行者警告。"]];
+const changes24=[["Windows installer","Windows 安装程序","Windows 安裝程式"],["Portable ZIP","便携版 ZIP","可攜版 ZIP"],["Close the game. Run the Windows installer, or extract the entire portable ZIP and keep Packs beside FacetStudio.exe.","关闭游戏，运行安装程序或完整解压便携版 ZIP。请将 Packs 文件夹与 FacetStudio.exe 放在同一目录。","關閉遊戲，執行安裝程式或完整解壓縮可攜版 ZIP。請將 Packs 資料夾與 FacetStudio.exe 放在同一目錄。"],["Studio Home adds profiles, trainer presets and alerts. Windows users can choose guided setup or a portable ZIP. Existing mod packs are unchanged.","新增主页、模组配置、修改器预设与提醒。可选择安装版或便携版。现有模组无需重新安装。","新增首頁、模組設定檔、修改器預設與提醒。可選擇安裝版或可攜版。現有模組無需重新安裝。"],["New in v3.0.0","v3.0.0 新功能","v3.0.0 新功能"],["Studio Home","工作室主页","工作室首頁"],["Launch the game through Steam and see estimated playtime while both apps are running. Choose a startup page or revisit the setup wizard in Settings.","通过 Steam 启动游戏，查看两款应用同时运行时的预计游戏时长。在设置中选择启动页或重新运行向导。","透過 Steam 啟動遊戲，查看兩款應用程式同時執行時的預估遊戲時數。在設定中選擇啟動頁或重新執行精靈。"],["Mod profiles","模组配置","模組設定檔"],["Save a set of managed mods and switch or restore it with the game closed. Studio asks first and backs up available local saves. Share a .facetlist with friends to compare versions. Importing the list leaves files untouched.","保存托管模组组合，关闭游戏后切换或还原。确认后会备份可用的本地存档。分享 .facetlist 即可与好友核对版本，导入清单不会安装模组。","儲存受管理的模組組合，關閉遊戲後切換或還原。確認後會備份可用的本機存檔。分享 .facetlist 即可與好友核對版本，匯入清單不會安裝模組。"],["Trainer presets","修改器预设","修改器預設"],["Save controls and a toggle key together. Pick Home, F4, F5, F6, F9 or F10. Load a preset, review it in Trainer and select Apply changes. Switching mod profiles keeps your trainer settings.","保存修改器设置与快捷键，可选 Home、F4、F5、F6、F9 或 F10。加载后检查并应用更改。切换模组配置不影响修改器。","儲存修改器設定與快捷鍵，可選 Home、F4、F5、F6、F9 或 F10。載入後檢查並套用變更。切換模組設定檔不影響修改器。"],["Favorites and search","收藏与搜索","收藏與搜尋"],["Click the gem beside a mod to favorite it. Search, sort or filter by favorites in All packs and Installed.","点击模组旁的宝石即可收藏。在全部模组和已安装列表中搜索、排序或筛选收藏。","點擊模組旁的寶石即可收藏。在全部模組和已安裝清單中搜尋、排序或篩選收藏。"],["Compatibility alerts","兼容性提醒","相容性提醒"],["Check Alerts for bundled and downloaded Workshop updates, declared dependencies, game build warnings and file issues before launching.","启动前查看内置模组和已下载的创意工坊更新、已声明的依赖项、游戏版本警告与文件问题。","啟動前查看內建模組和已下載的工作坊更新、已宣告的相依項目、遊戲版本警告與檔案問題。"],["System tray","系统托盘","系統匣"],["Enable Minimize to tray in Settings and click the minimize button. Click the tray gem or launch Studio again to restore the same window.","在设置中开启最小化到托盘，点击最小化按钮。点击托盘宝石或再次启动即可恢复原窗口。","在設定中開啟最小化至系統匣，點擊最小化按鈕。點擊系統匣寶石或再次啟動即可還原原視窗。"],["Community and Windows Setup now include credits and a link to support the game developers.","社区与安装向导均已加入致谢与支持游戏开发者的链接。","社群與安裝精靈均已加入致謝與支持遊戲開發者的連結。"],["Windows may show an unknown publisher warning because these builds are unsigned.","这些版本未进行 Windows 代码签名，可能会显示未知发布者警告。","這些版本未進行 Windows 程式碼簽署，可能會顯示未知發行者警告。"]];
 const ids24=[7,101,11,15,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118];
 let release;
 function render(){
@@ -72,10 +72,23 @@ function render(){
  $('feedback').href='https://github.com/Kataxenna/FacetStudio/issues/new?title=Feedback%3A%20&body='+encodeURIComponent(t[43]+'\n\n');
  $('language').value=lang;$('langname').textContent={en:'EN',zh:'简',tw:'繁'}[lang];
  document.documentElement.lang={en:'en',zh:'zh-Hans',tw:'zh-Hant'}[lang];
+ const copy=[["Atelier · v3.0","Explore the new interface in five gemstone themes. Screenshots show sample profiles and mods.","Workshop illustration with sample artwork. Steam supplies thumbnails in the app.","Browse Steam Workshop ↗","Windows · v3.0.0","Atelier is here","Sorry for the flurry of updates today! Thank you for your patience and feedback.","Inspect mods beside your library, read setting descriptions and adjust Challenge Mode with diamond sliders. Studio Home adds Safe Mode, activity history and backup reminders. Tool wear now scales actual damage. We also fixed trainer attributes, crafting costs and awareness, brightened silver reflections and removed the inactive Pearl guide. Close the game and check Installed for pack updates.","Studio tools"],["Atelier · v3.0","全新界面提供五种宝石主题。截图使用示例配置和模组。","示意图使用示例图片，客户端中的缩略图来自 Steam。","浏览 Steam 创意工坊 ↗","Windows · v3.0.0","Atelier 正式上线","抱歉今天更新频繁！感谢大家的耐心和反馈。","新增模组详情侧栏、设置说明和挑战模式滑块。主页提供安全模式、活动记录和备份提醒。工具磨损按实际损耗计算。修复属性、制作成本和意识调整，改善银饰反光，暂时移除珍珠指南。请关闭游戏，在已安装页面检查模组更新。","工作室工具"],["Atelier · v3.0","全新介面提供五種寶石主題。截圖使用範例設定檔和模組。","示意圖使用範例圖片，用戶端中的縮圖來自 Steam。","瀏覽 Steam 工作坊 ↗","Windows · v3.0.0","Atelier 正式上線","抱歉今天更新頻繁！感謝大家的耐心與回饋。","新增模組詳情側欄、設定說明與挑戰模式滑桿。首頁提供安全模式、活動紀錄與備份提醒。工具磨損依實際損耗計算。修正屬性、製作成本與意識調整，改善銀飾反光，暫時移除珍珠指南。請關閉遊戲，在已安裝頁面檢查模組更新。","工作室工具"]][{en:0,zh:1,tw:2}[lang]]; t[15]=copy[7];t[104]=copy[8];
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t[el.dataset.t]);
- $('gallery').innerHTML=['preview','trainer-amethyst','auction-emerald'].map((s,i)=>'<article><button><img src="'+s+'.png" alt="'+t[25+i*2]+'"><h3>'+t[25+i*2]+'</h3></button><p>'+t[26+i*2]+'</p></article>').join('');
+ const words={
+ en:['Atelier · v3.0','Explore the new interface in five gemstone themes. Screenshots show sample profiles and mods.','Studio Home','Launch the game, check your last session and find backups.','Installed mods','Review requirements and personal notes beside your mod list.','Live Trainer','Read what each control changes before you apply it.','Challenge Mode','Fine-tune eight modifiers and see how purchase and ore prices combine.','Workshop illustration with sample artwork. Steam supplies thumbnails in the app.','Browse Steam Workshop ↗','Windows · v3.0.0','Atelier is here','Sorry for the flurry of updates today! Thank you for your patience and feedback.'],
+ zh:['Atelier · v3.0','全新界面提供五种宝石主题。截图使用示例配置和模组。','工作室主页','启动游戏、查看上次游戏记录和查找备份。','已安装模组','在模组列表旁查看依赖项和个人笔记。','实时修改器','应用前先了解每项设置的作用。','挑战模式','微调八项参数，查看购买价格与矿石价格的叠加效果。','示意图使用示例图片，客户端中的缩略图来自 Steam。','浏览 Steam 创意工坊 ↗','Windows · v3.0.0','Atelier 正式上线','抱歉今天更新频繁！感谢大家的耐心和反馈。'],
+ tw:['Atelier · v3.0','全新介面提供五種寶石主題。截圖使用範例設定檔和模組。','工作室首頁','啟動遊戲、查看上次遊戲紀錄和尋找備份。','已安裝模組','在模組清單旁查看相依項目和個人筆記。','即時修改器','套用前先了解每項設定的作用。','挑戰模式','微調八項參數，查看購買價格與礦石價格的疊加效果。','示意圖使用範例圖片，用戶端中的縮圖來自 Steam。','瀏覽 Steam 工作坊 ↗','Windows · v3.0.0','Atelier 正式上線','抱歉今天更新頻繁！感謝大家的耐心與回饋。']
+ }[lang]
+ ;[0,1,10,11,12,13,14].forEach((v,i)=>words[v]=copy[i]);
+ document.querySelector('#features h2').textContent=words[0]
+ $('previewNotice').textContent=words[1]
+ $('workshopShot').querySelector('span').textContent=words[10]
+ $('currentWorkshop').textContent=words[11]
+ $('currentLabel').textContent=words[12]
+ $('draft').innerHTML='<h3>'+words[13]+'</h3><p>'+words[14]+'</p>'
+ $('gallery').innerHTML=['home','installed','Trainer','Challenge'].map((s,i)=>'<article><button><img src="'+s+'.jpg" alt="'+words[2+i*2]+'"><h3>'+words[2+i*2]+'</h3></button><p>'+words[3+i*2]+'</p></article>').join('');
  handbook();
- if(release&&release.tag_name!=='v0.2.24')$('note').textContent=release.body?.slice(0,850)||release.name;
+ if(release&&release.tag_name!=='v3.0.0')$('note').textContent=release.body?.slice(0,850)||release.name;
 }
 $('workshopShot').onclick=$('gallery').onclick=e=>{const b=e.target.closest('button');if(!b)return;const z=$('zoom');z.querySelector('img').src=b.querySelector('img').src;z.querySelector('img').alt=b.innerText;z.querySelector('p').textContent=b.innerText;z.showModal()};
 $('zoom').onclick=e=>{if(e.target.tagName!=='IMG')$('zoom').close()};
@@ -85,15 +98,3 @@ $('language').onchange=e=>{lang=e.target.value;prefs('language',lang);render()};
 $('menu').onclick=()=>{$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))};
 $('nav').onclick=()=>{if($('nav').classList.contains('open'))$('menu').click()};
 render();
-fetch('https://api.github.com/repos/Kataxenna/FacetStudio/releases/latest').then(r=>r.ok?r.json():null).then(r=>{
- if(!r||!/^v\d+\.\d+\.\d+$/.test(r.tag_name))return;
-
- const tag=r.tag_name;
- const dir='https://github.com/Kataxenna/FacetStudio/releases/download/'+tag+'/';
- const setup='FacetStudio-Setup-'+tag+'.exe',zip='FacetStudio-'+tag+'.zip';
- if(tag.localeCompare('v0.2.24','en',{numeric:true})<0||![setup,zip,'Release.facet'].every(name=>r.assets.some(a=>a.name===name&&a.browser_download_url===dir+name)))return;
- $('download').href=dir+setup;
- $('portable').href=dir+zip;
- release=r;document.querySelectorAll('.version').forEach(el=>el.textContent=tag);
- if(tag!=='v0.2.24')$('note').textContent=r.body?.slice(0,850)||r.name;
-}).catch(()=>{});
