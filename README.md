@@ -1,14 +1,16 @@
-# Facet Studio
+# Onyx Studio (formerly Facet Studio)
 
 [Website and screenshots](https://kataxenna.github.io/FacetStudio/) · [Latest download](https://github.com/Kataxenna/FacetStudio/releases/latest) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3865330936)
 
-Official signed downloads for Facet Studio, a free Windows mod manager and live trainer for Abyssal Lapidary. Import ZIPs, PAKs and folders, manage compatible Workshop downloads, check for duplicate files and back up saves. The nine optional packs can be enabled individually.
+[The Onyx Atelier on Discord](https://discord.gg/eRKT4eFRDT)
+
+Onyx Studio is a free Windows mod manager and live trainer for Abyssal Lapidary. Import ZIPs, PAKs and folders, manage compatible Workshop downloads, check for duplicate files and back up saves. The nine optional packs can be enabled individually.
 
 ### Getting started
 
-Close the game, extract the entire ZIP and keep **Packs** beside **FacetStudio.exe**. If you subscribed on Steam, look in your Steam library under `steamapps/workshop/content/3797790/3865330936` and launch the EXE yourself.
+Close the game and back up your saves. Run the Windows installer or extract the entire portable ZIP. Keep **Packs** and **Release.facet** beside **FacetStudio.exe**. The old filenames preserve update compatibility. The updater verifies a signed manifest. The installer and launcher do not have Windows code signatures. If you subscribed on Steam, look in your Steam library under `steamapps/workshop/content/3797790/3865330936` and launch the EXE yourself.
 
-Select the game folder and back up your saves in **Backups**. In **All packs**, enable only what you want. Shiny Metals works on its own. The other eight packs use Lua and need a compatible UE4SS runtime. Enable the included runtime first if you do not already have one. Launch the game through Steam.
+Select the game folder and back up your saves in **Backups**. In **All packs**, enable only what you want. Shiny Metals works on its own. The other eight packs, including Inventory Lighting, use Lua and need a compatible UE4SS runtime. Enable the included runtime first if you do not already have one. Launch the game through Steam.
 
 ### Live Trainer
 
@@ -32,7 +34,7 @@ Enable the pack, open **Trainer**, turn on live controls and choose **Apply chan
 - **Gem-Safe Grinder** — Use normal grinding to strip away rock while protecting the gems inside from grinder damage. Switch to Pulverize only when you mean to destroy the gems too. Other tools keep their usual behavior.
 - **Exquisite Gems from Ore** — Raise eligible gems to Exquisite when new ore is generated. Special ores without an Exquisite roll keep their usual odds. Existing gems and facet scores stay unchanged. Choose this pack or the matching trainer switch.
 - **Private Vault** — Open the second tab in the unlocked Reserve Fund cabinet. Tap a preset amount or confirm an exact transfer. Vault coins stay separate from spending money and earn no bonus. Make room in your wallet, withdraw everything and save before disabling or uninstalling this pack.
-- **Studio Menu** — Open the in-game inventory to access controls for compatible Facet Studio scripts. Only installed features are available. Use All packs in the desktop app to install or remove packs with the game closed.
+- **Studio Menu** — Open the in-game inventory to access controls for compatible Onyx Studio scripts. Only installed features are available. Use All packs in the desktop app to install or remove packs with the game closed.
 
 ### Updates and support
 
