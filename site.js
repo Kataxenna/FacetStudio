@@ -98,6 +98,7 @@ function render(){
  $('workshopShot').querySelector('span').textContent=words[10]
  $('currentWorkshop').textContent=words[11]
  $('currentLabel').textContent=words[12]
+ $('linuxPreview').textContent='Linux & Steam Deck v4.1.0 · '+({en:'Experimental preview',zh:'实验性预览版',tw:'實驗性預覽版',pt:'Prévia experimental',de:'Experimentelle Vorschau',ja:'実験的プレビュー版',es:'Versión preliminar experimental',fr:'Aperçu expérimental'}[lang]||'Experimental preview')+' ↗'
  const [intro,patch]=onyxNotes[lang]||onyxNotes.en;
  words[13]='Onyx Studio';words[14]=intro;$('note').textContent='Sort by Weight · '+weight401[lang][1]+' — '+weight401[lang][2];
  $('draft').innerHTML='<h3>'+words[13]+'</h3><p>'+words[14]+'</p>'
