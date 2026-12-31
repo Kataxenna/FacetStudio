@@ -2,8 +2,6 @@
 
 [Website and screenshots](https://kataxenna.github.io/FacetStudio/) · [Latest download](https://github.com/Kataxenna/FacetStudio/releases/latest) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3865330936)
 
-[The Onyx Atelier on Discord](https://discord.gg/eRKT4eFRDT)
-
 Onyx Studio is a free Windows mod manager and live trainer for Abyssal Lapidary. Import ZIPs, PAKs and folders, manage compatible Workshop downloads, check for duplicate files and back up saves. The ten optional packs can be enabled individually.
 
 ### Getting started
